@@ -1,0 +1,92 @@
+I would like you to make make me a nvim command in a lua file. I want the command to be :head. When the command is run,  I would like the user to be prompted with "What would you like the head text to be?" I want the user input to be added to a head command. 
+
+User prompt: "What would you like the head text to be?" 
+
+User input: "DC Voltage"
+
+inserted text:
+
+  1.012  HEAD         {DC Voltage}
+
+
+  I would then like the program to insert some tags and labels below the HEAD command.
+
+  1.012  HEAD         {DC Voltage}
+# Tag.Name = DC_Voltage
+# Tag.Start = START_DC_Voltage
+# Tag.End = END_DC_Voltage
+  1.005  LABEL        START_DC_Voltage
+
+  1.005  LABEL        END_DC_Voltage
+
+I would like the text after "Tag.Name", "Tag.Start","Tag.End", "LABEL   START_", "LABEL   END_"to be the content of the HEAD command. However, I want every space to be replaced by a "_"
+
+I would then like the program to be prompt the user "Would you like a segmented syntax?" if the user just presses enter or "y" then the program will stop with the inserted code. If the user selects "n" then I only want the head command to remain.I would also like the program to only capitalize the first letter of the word. So if "FREQUENCY MEASUREMENT" is in the head, I would like the tag to be "Frequency_Measurement" If the user enters "e" then I would like the program to then prompt, "What would you like to change the tag/LABEL title to?" it will then take the user input literally and apply it to all of the tags and labels. It should work like the following:
+
+Program prompt:
+"What would you like the head text to be?"
+
+User enters:
+"AC VOLTAGE"
+
+The program inserts the preview:
+
+1.012  HEAD         {AC VOLTAGE}
+# Tag.Name = Ac_Voltage
+# Tag.Start = START_Ac_Voltage
+# Tag.End = END_Ac_Voltage
+  1.005  LABEL        START_Ac_Voltage
+
+  1.005  LABEL        END_Ac_Voltage
+
+The program asks:
+"Would you like a segmented syntax?"
+
+Option 1: The user either enters "y" or enter
+
+1.012  HEAD         {AC VOLTAGE}
+# Tag.Name = Ac_Voltage
+# Tag.Start = START_Ac_Voltage
+# Tag.End = END_Ac_Voltage
+  1.005  LABEL        START_Ac_Voltage
+
+  1.005  LABEL        END_Ac_Voltage
+
+Option 2: the user enters "n"
+
+1.012  HEAD         {AC VOLTAGE}
+
+Option 3: The user selects "e"
+
+The program asks:
+
+"What would you like to change the tag/LABEL title to?"
+
+The User Inputs:
+AC Voltage
+
+The program previews:
+
+1.012  HEAD         {AC VOLTAGE}
+# Tag.Name = AC_Voltage
+# Tag.Start = START_AC_Voltage
+# Tag.End = END_AC_Voltage
+  1.005  LABEL        START_AC_Voltage
+
+  1.005  LABEL        END_AC_Voltage
+
+The program asks:
+"Would you like a segmented syntax?"
+
+The user inputs "y"
+
+The program inserts the current edit:
+
+1.012  HEAD         {AC VOLTAGE}
+# Tag.Name = AC_Voltage
+# Tag.Start = START_AC_Voltage
+# Tag.End = END_AC_Voltage
+  1.005  LABEL        START_AC_Voltage
+
+  1.005  LABEL        END_AC_Voltage
+
